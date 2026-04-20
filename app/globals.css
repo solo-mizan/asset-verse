@@ -1,26 +1,183 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #09141f;
+  --foreground: #f6f7f9;
+  --muted: #9cb3c8;
+  --card: rgba(12, 25, 39, 0.76);
+  --card-strong: rgba(18, 36, 55, 0.96);
+  --line: rgba(162, 196, 221, 0.16);
+  --accent: #48d1b5;
+  --accent-strong: #fb8846;
+  --glow: rgba(72, 209, 181, 0.24);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-manrope);
+  --font-mono: var(--font-space-grotesk);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background:
+    radial-gradient(circle at top left, rgba(72, 209, 181, 0.14), transparent 30%),
+    radial-gradient(circle at top right, rgba(251, 136, 70, 0.12), transparent 24%),
+    linear-gradient(180deg, #08111c 0%, #09141f 40%, #071018 100%);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-manrope), sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  inset: 0;
+  position: fixed;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7), transparent 92%);
+}
+
+a,
+button,
+input,
+select {
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    opacity 180ms ease;
+}
+
+::selection {
+  background: rgba(72, 209, 181, 0.28);
+  color: white;
+}
+
+.section-shell {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+}
+
+.app-card {
+  background: linear-gradient(180deg, rgba(18, 36, 55, 0.92), rgba(9, 20, 31, 0.84));
+  border: 1px solid var(--line);
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(16px);
+}
+
+.app-card-soft {
+  background: rgba(14, 28, 43, 0.7);
+  border: 1px solid rgba(157, 187, 209, 0.12);
+  box-shadow:
+    0 18px 60px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(14px);
+}
+
+.panel {
+  background: linear-gradient(180deg, rgba(18, 36, 55, 0.92), rgba(9, 20, 31, 0.84));
+  border: 1px solid var(--line);
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(16px);
+}
+
+.panel-soft {
+  background: rgba(14, 28, 43, 0.7);
+  border: 1px solid rgba(157, 187, 209, 0.12);
+  backdrop-filter: blur(14px);
+}
+
+.label {
+  @apply text-[0.7rem] font-semibold uppercase tracking-[0.28em];
+  color: rgba(188, 208, 223, 0.7);
+}
+
+.display-font {
+  font-family: var(--font-space-grotesk), sans-serif;
+}
+
+.glow-ring {
+  box-shadow:
+    0 0 0 1px rgba(72, 209, 181, 0.2),
+    0 0 0 8px rgba(72, 209, 181, 0.06);
+}
+
+.status-dot {
+  @apply inline-block h-2.5 w-2.5 rounded-full;
+}
+
+.status-available {
+  background: #53d29b;
+  box-shadow: 0 0 16px rgba(83, 210, 155, 0.8);
+}
+
+.status-requested {
+  background: #f8c453;
+  box-shadow: 0 0 16px rgba(248, 196, 83, 0.8);
+}
+
+.status-assigned {
+  background: #48d1b5;
+  box-shadow: 0 0 16px rgba(72, 209, 181, 0.8);
+}
+
+.status-returned {
+  background: #93a3ff;
+  box-shadow: 0 0 16px rgba(147, 163, 255, 0.8);
+}
+
+.status-consumed {
+  background: #fb8846;
+  box-shadow: 0 0 16px rgba(251, 136, 70, 0.8);
+}
+
+.bar-track {
+  @apply h-2 overflow-hidden rounded-full;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.progress-track {
+  @apply h-2 overflow-hidden rounded-full;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.progress-fill {
+  @apply h-full rounded-full;
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(24px);
+  opacity: 0.8;
+}
+
+.hero-orb-cyan {
+  background: radial-gradient(circle, rgba(72, 209, 181, 0.55), transparent 68%);
+}
+
+.hero-orb-orange {
+  background: radial-gradient(circle, rgba(251, 136, 70, 0.38), transparent 70%);
+}
+
+.story-link:hover {
+  color: white;
 }
